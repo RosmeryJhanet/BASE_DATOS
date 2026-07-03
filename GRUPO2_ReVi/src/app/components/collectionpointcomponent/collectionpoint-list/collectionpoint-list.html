@@ -1,0 +1,65 @@
+<div class="lista-container">
+  <h2 class="lista-titulo">
+    <mat-icon>recycling</mat-icon>
+    Lista de Puntos de Acopio
+  </h2>
+
+  <table mat-table [dataSource]="dataSource">
+    <ng-container matColumnDef="c1">
+      <th mat-header-cell *matHeaderCellDef>ID</th>
+      <td mat-cell *matCellDef="let element">{{ element.idCollectionPoint }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="c2">
+      <th mat-header-cell *matHeaderCellDef>Nombre</th>
+      <td mat-cell *matCellDef="let element">{{ element.collectionPointName }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="c3">
+      <th mat-header-cell *matHeaderCellDef>Dirección</th>
+      <td mat-cell *matCellDef="let element">{{ element.collectionPointAddress }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="c4">
+      <th mat-header-cell *matHeaderCellDef>Latitud</th>
+      <td mat-cell *matCellDef="let element">{{ element.collectionPointLatitude }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="c5">
+      <th mat-header-cell *matHeaderCellDef>Longitud</th>
+      <td mat-cell *matCellDef="let element">{{ element.collectionPointLongitude }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="c6">
+      <th mat-header-cell *matHeaderCellDef>Eliminar</th>
+      <td mat-cell *matCellDef="let element">
+        <button mat-icon-button (click)="eliminar(element.idCollectionPoint)" class="btn-eliminar">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="c7">
+      <th mat-header-cell *matHeaderCellDef>Actualizar</th>
+      <td mat-cell *matCellDef="let element">
+        <button mat-icon-button class="btn-editar" [routerLink]="['/puntos-acopio/edits', element.idCollectionPoint]">
+          <mat-icon>edit</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+
+  <div class="paginator-footer">
+    <span class="total-registros">Total de puntos de acopio: {{ dataSource.data.length }}</span>
+    <mat-paginator [pageSizeOptions]="[5, 10, 25]" [pageSize]="5" showFirstLastButtons></mat-paginator>
+  </div>
+
+  <h3 class="mapa-titulo">
+    <mat-icon>map</mat-icon>
+    Mapa de puntos de acopio registrados
+  </h3>
+  <div #mapContainer class="mapa-container"></div>
+</div>

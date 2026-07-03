@@ -1,0 +1,50 @@
+<div class="lista-container">
+  <h2 class="lista-titulo">
+    <mat-icon>group</mat-icon>
+    Lista de Usuarios
+  </h2>
+
+  <p class="total-registros">Total de usuarios: {{ usuarios.length }}</p>
+
+  <div class="cards-grid">
+    @for (u of usuarios; track u.idUser) {
+      <mat-card class="usuario-card">
+
+        <div class="card-avatar">{{ (u.userName || '').charAt(0).toUpperCase() }}</div>
+        <div class="card-nombre">{{ u.userName }} {{ u.userLastName }}</div>
+
+        <mat-divider></mat-divider>
+
+        <div class="card-info">
+          <div class="card-fila">
+            <mat-icon class="card-icon">badge</mat-icon>
+            <span class="card-label">DNI:</span>
+            <span class="card-valor">{{ u.userIdentityDocument }}</span>
+          </div>
+          <div class="card-fila">
+            <mat-icon class="card-icon">email</mat-icon>
+            <span class="card-label">Correo:</span>
+            <span class="card-valor">{{ u.userEmail }}</span>
+          </div>
+          <div class="card-fila">
+            <mat-icon class="card-icon">calendar_today</mat-icon>
+            <span class="card-label">Registro:</span>
+            <span class="card-valor">{{ u.userRegistrationDate | date:'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <div class="card-acciones">
+          <button mat-button class="btn-editar" [routerLink]="['/usuarios/edits', u.idUser]">Editar</button>
+          <button mat-button class="btn-eliminar" (click)="eliminar(u.idUser)">Eliminar</button>
+        </div>
+
+      </mat-card>
+    }
+  </div>
+
+  @if (usuarios.length === 0) {
+    <p class="sin-datos">No hay usuarios registrados.</p>
+  }
+</div>

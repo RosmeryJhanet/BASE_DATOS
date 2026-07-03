@@ -1,0 +1,112 @@
+:host {
+  display: block;
+  background: linear-gradient(160deg, #ddeec9 0%, #a4d5a6 50%, #f0f8e8 100%);
+  min-height: 100vh;
+}
+
+/* Tarjeta principal */
+.chart-container {
+  width: 95%;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+/* Título */
+.chart-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #4cae4f;
+  margin: 0;
+  padding: 2rem 1rem 0;
+}
+
+/* Contenedor del gráfico */
+.chart-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Canvas */
+.chart-wrapper canvas {
+  display: block;
+  margin: 0 auto;
+}
+
+/* Pie */
+.chart-pie canvas {
+  max-width: 600px !important;
+  max-height: 600px !important;
+}
+
+/* Barras */
+.chart-bar canvas {
+  width: 100% !important;
+  max-width: 1000px !important;
+  height: 500px !important;
+}
+
+/* Líneas */
+.chart-line canvas {
+  width: 100% !important;
+  max-width: 1000px !important;
+  height: 500px !important;
+}
+
+/* Sin datos */
+.no-data {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 2rem auto;
+  padding: 2rem;
+  max-width: 500px;
+  border: 2px dashed #d32f2f;
+  border-radius: 12px;
+  background: #fff5f5;
+}
+
+.no-data-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: #d32f2f;
+}
+
+.no-data-message {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  color: #666;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .chart-container {
+    width: 98%;
+    padding: 1rem;
+  }
+
+  .chart-title {
+    font-size: 1.4rem;
+  }
+
+  .chart-pie canvas {
+    max-width: 350px !important;
+    max-height: 350px !important;
+  }
+
+  .chart-bar canvas,
+  .chart-line canvas {
+    height: 350px !important;
+  }
+}

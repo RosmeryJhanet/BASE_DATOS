@@ -1,0 +1,78 @@
+<div class="lista-container">
+  <h2 class="lista-titulo">
+    <mat-icon>storefront</mat-icon>
+    Explorar catálogo
+  </h2>
+
+  <div class="filtros">
+    <mat-form-field appearance="outline" class="filtro-categoria">
+      <mat-label>Categoría</mat-label>
+      <mat-select [(ngModel)]="categoriaSeleccionada" (selectionChange)="buscar()">
+        <mat-option [value]="null">Todas</mat-option>
+        @for (c of categorias; track c.idCategory) {
+          <mat-option [value]="c.idCategory">{{ c.nameCategory }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filtro-busqueda">
+      <mat-label>Buscar</mat-label>
+      <input matInput [(ngModel)]="busqueda" placeholder="Ej: chompa" (keyup.enter)="buscar()" />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <button mat-raised-button class="btn-buscar" (click)="buscar()">
+      <mat-icon>search</mat-icon>
+      Buscar
+    </button>
+    <button mat-button class="btn-limpiar" (click)="limpiarFiltros()">Limpiar</button>
+  </div>
+
+  <p class="total-registros">Publicaciones encontradas: {{ publicaciones.length }}</p>
+
+  <div class="cards-grid">
+    @for (pub of publicaciones; track pub.idPublication) {
+      <mat-card class="rv-card">
+
+        <div class="rv-card-imagen">
+          @if (pub.product.images && pub.product.images.length) {
+            <img [src]="pub.product.images[0]" alt="Imagen del producto" class="rv-card-imagen-img" />
+          } @else {
+            <mat-icon class="rv-card-imagen-icono">inventory</mat-icon>
+          }
+          <span class="rv-badge-flotante">{{ pub.product.nameCategory }}</span>
+        </div>
+
+        <div class="rv-card-body">
+          <div class="rv-card-titulo">{{ pub.namePublication }}</div>
+          <p class="rv-card-descripcion">{{ pub.product.descriptionProduct }}</p>
+
+          <div class="rv-chips">
+            <span class="rv-chip">
+              <mat-icon>inventory_2</mat-icon>
+              {{ pub.product.nameProduct }}
+            </span>
+            <span class="rv-chip rv-chip-outline">{{ pub.product.conservationStatus }}</span>
+          </div>
+
+          <div class="rv-card-meta">
+            <mat-icon>person</mat-icon>
+            Publicado por {{ pub.ownerName }}
+          </div>
+        </div>
+
+        <div class="rv-card-footer">
+          <button mat-raised-button class="btn-solicitar" (click)="solicitar(pub)">
+            <mat-icon>swap_horiz</mat-icon>
+            Solicitar trueque
+          </button>
+        </div>
+
+      </mat-card>
+    }
+  </div>
+
+  @if (publicaciones.length === 0) {
+    <p class="sin-datos">No hay publicaciones disponibles con esos filtros.</p>
+  }
+</div>

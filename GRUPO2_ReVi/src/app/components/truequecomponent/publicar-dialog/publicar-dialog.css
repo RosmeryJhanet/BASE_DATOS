@@ -1,0 +1,28 @@
+.dialogo-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4cae4f;
+}
+
+.dialogo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  min-width: 320px;
+}
+
+.campo {
+  width: 100%;
+}
+
+.btn-cancelar {
+  color: #2e5c2f;
+}
+
+.btn-publicar {
+  background: #4cae4f !important;
+  color: white !important;
+  border-radius: 8px;
+}

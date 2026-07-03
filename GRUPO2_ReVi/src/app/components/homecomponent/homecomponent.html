@@ -1,0 +1,208 @@
+<!-- Navbar de marketing (solo en Home) -->
+<header class="landing-navbar">
+  <div class="nav-left">
+    <img src="logo_rev.png" alt="ReVive" class="nav-logo" />
+    <span class="nav-brand">REVIVE</span>
+  </div>
+  <nav class="nav-links">
+    <a routerLink="/homes">Inicio</a>
+    <a (click)="irASeccion('servicios')">Servicios</a>
+    <a (click)="irASeccion('contacto')">Contacto</a>
+    <a (click)="abrirChat()">Ayuda</a>
+  </nav>
+  <div class="nav-right">
+    <input type="text" placeholder="Buscar" class="nav-search" />
+    <button class="btn-login" routerLink="/login">Iniciar sesión</button>
+    <button class="btn-empieza" routerLink="/registro">Registrarse</button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>¡Dona, intercambia y<br />recicla artículos que<br />ya no usas!</h1>
+    <p>Transforma tus objetos en nuevas oportunidades.</p>
+    <button class="btn-empieza-grande" routerLink="/registro">Empieza YA</button>
+  </div>
+  <div class="hero-image">
+    <img src="principal.png" alt="ReVive" class="nav-principal" />
+  </div>
+</section>
+
+<!-- Reutiliza, crea, revive -->
+<section class="intro-section">
+  <div class="intro-logo">
+    <img src="LOGO REVIVE CORTADO.png" alt="ReVive" class="nav-cortado"/>
+    <span>ReVive</span>
+  </div>
+  <div class="intro-text">
+    <h2>Reutiliza, crea, revive</h2>
+    <p>
+      ReVive es una aplicación móvil que se especializa en promover la reutilización de objetos en desuso a través de
+      trueques, donaciones y la promoción de zonas de reciclaje. Con nuestra plataforma, buscamos fomentar un estilo
+      de vida sostenible y consciente con el medio ambiente. ¡Únete a la comunidad ReVive y ayuda a darle una segunda
+      vida a objetos olvidados!
+    </p>
+    <button class="btn-saber-mas" (click)="proximamente()">Saber más</button>
+  </div>
+</section>
+
+<!-- Nuestros aliados -->
+<div class="aliados-section">
+  <h2 class="aliados-title">Nuestros aliados</h2>
+  <div class="aliados-grid">
+    <div class="aliado-card">
+      <img src="ciudadSaludable.jpg" alt="Ciudad Saludable" class="aliado-img" />
+    </div>
+    <div class="aliado-card">
+      <img src="DarEsDar.png" alt="Dar es Dar" class="aliado-img" />
+    </div>
+    <div class="aliado-card">
+      <img src="iglesiaLima.jpg" alt="Aliado institucional" class="aliado-img" />
+    </div>
+    <div class="aliado-card">
+      <img src="upc.png" alt="Aliado" class="aliado-img" />
+    </div>
+  </div>
+</div>
+<!-- Nuestros servicios -->
+<section id="servicios" class="services">
+    <div class="container">
+      <h2>Nuestros servicios</h2>
+      <div class="services_group">
+        <div class="service-card">
+          <img src="donaciones.jpg" alt="Donaciones">
+          <div class="service-info">
+            Dona artículos en buen estado para que lleguen a personas y organizaciones que los necesitan.
+          </div>
+          <h3>Donaciones</h3>
+        </div>
+        <div class="service-card">
+          <img src="trueques.jpg" alt="Trueques">
+          <div class="service-info">
+            Intercambia objetos que ya no usas por otros que puedan darte una nueva experiencia de uso.
+          </div>
+          <h3>Trueques</h3>
+        </div>
+        <div class="service-card">
+          <img src="reciclaje.webp" alt="Reciclaje">
+          <div class="service-info">
+            Identifica y aprovecha puntos de reciclaje para darle una segunda vida a materiales reutilizables.
+          </div>
+          <h3>Reciclaje</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Categorías principales -->
+<section class="categorias-section">
+  <h2>Categorías principales</h2>
+  <div class="categorias-grid">
+    <div class="categoria-card" *ngFor="let c of categorias">
+      <div class="categoria-img">
+        <img [src]="c.imagen" [alt]="c.nombre" class="img-fluid" />
+      </div>
+      <span>{{ c.nombre }}</span>
+    </div>
+  </div>
+</section>
+<!-- Reseñas de usuarios -->
+<section class="resenas-section">
+  <h2>Reseñas de nuestros usuarios</h2>
+  <p class="resenas-subtitulo">¡Escucha a personas como tú!</p>
+  <div class="resenas-grid">
+    <div class="resena-card" *ngFor="let r of resenas">
+      <strong>{{ r.nombre }}</strong>
+      <p>{{ r.texto }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Solicita información -->
+<section class="info-section" id="contacto">
+  <div class="info-card">
+    <h2>Solicita Información</h2>
+    <p class="info-subtitulo">¿Qué esperas para unirte a la comunidad ReVive?</p>
+    <form (ngSubmit)="enviarInfo()">
+      <div class="info-row">
+        <input type="text" placeholder="Nombre" [(ngModel)]="infoForm.nombre" name="nombre" required />
+        <input type="text" placeholder="Apellidos" [(ngModel)]="infoForm.apellidos" name="apellidos" required />
+      </div>
+      <div class="info-row">
+        <input type="email" placeholder="E-mail" [(ngModel)]="infoForm.email" name="email" required />
+        <input type="tel" placeholder="Teléfono" [(ngModel)]="infoForm.telefono" name="telefono" />
+      </div>
+      <div class="info-row">
+        <select [(ngModel)]="infoForm.ocupacion" name="ocupacion">
+          <option value="" disabled selected>Seleccione su ocupación</option>
+          <option value="estudiante">Estudiante</option>
+          <option value="empleado">Empleado</option>
+          <option value="independiente">Independiente</option>
+          <option value="otro">Otro</option>
+        </select>
+        <select [(ngModel)]="infoForm.edad" name="edad">
+          <option value="" disabled selected>Seleccione su edad</option>
+          <option value="menor18">Menos de 18</option>
+          <option value="18-25">18 - 25</option>
+          <option value="26-40">26 - 40</option>
+          <option value="mayor40">Más de 40</option>
+        </select>
+      </div>
+      <label class="info-checkbox">
+        <input type="checkbox" [(ngModel)]="infoForm.aceptaPrivacidad" name="aceptaPrivacidad" />
+        He leído y acepto la política de privacidad
+      </label>
+      <label class="info-checkbox">
+        <input type="checkbox" [(ngModel)]="infoForm.aceptaPublicidad" name="aceptaPublicidad" />
+        Consiento el uso de mis datos personales para recibir publicidad de su entidad
+      </label>
+      <button type="submit" class="btn-enviar">Enviar</button>
+    </form>
+  </div>
+</section>
+
+<!-- Nuestro Equipo -->
+<section class="team-section">
+  <h2 class="team-title">Nuestro Equipo</h2>
+  <div class="team-grid">
+    <div class="member-card" *ngFor="let m of members">
+      <div class="avatar">{{ m.initials }}</div>
+      <h3>{{ m.name }}</h3>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="landing-footer">
+  <div class="footer-brand">
+    <img src="logo_rev.png" alt="ReVive" />
+    <p>Reutiliza. Crea. Revive.<br />Inspirando un futuro sostenible.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Compañía</h4>
+    <a (click)="proximamente()">Sobre nosotros</a>
+    <a (click)="proximamente()">Socios</a>
+    <a (click)="proximamente()">Inversores</a>
+    <a (click)="proximamente()">Sostenibilidad</a>
+  </div>
+  <div class="footer-col">
+    <h4>Servicios</h4>
+    <a (click)="proximamente()">Donaciones</a>
+    <a (click)="proximamente()">Trueque</a>
+    <a (click)="proximamente()">Reciclaje</a>
+  </div>
+  <div class="footer-col">
+    <h4>Soporte</h4>
+    <a (click)="proximamente()">Ayuda</a>
+    <a (click)="proximamente()">Contacto</a>
+    <a (click)="proximamente()">Comunidad</a>
+  </div>
+  <div class="footer-col">
+    <h4>Descargar</h4>
+    <span class="footer-store">App Store</span>
+    <span class="footer-store">Google Play</span>
+  </div>
+</footer>
+
+<app-chatiacomponent></app-chatiacomponent>

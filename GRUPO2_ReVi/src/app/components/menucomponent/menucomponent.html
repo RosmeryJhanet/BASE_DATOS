@@ -1,0 +1,369 @@
+<mat-toolbar style="background-color: #ffffff; color: #4cae4f">
+  <img src="logo_rev.png" alt="ReVive" style="height: 32px" />
+  <span style="margin-left: 8px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px">
+    ReVive
+  </span>
+
+  <span style="flex: 1"></span>
+
+  @if (isRecolector()) {
+  <button mat-button style="color: #4cae4f" routerLink="/ruta-cercana">
+    <mat-icon>near_me</mat-icon>
+    Ruta más cercana
+  </button>
+  }
+
+  @if (isAdmin()) {
+
+  <button mat-button style="color: #4cae4f" [matMenuTriggerFor]="menuTablas">
+    <mat-icon>table_chart</mat-icon>
+    Tablas
+  </button>
+
+  <button mat-button style="color: #4cae4f" routerLink="/dashboard">
+    <mat-icon>dashboard</mat-icon>
+    Dashboard
+  </button>
+
+  <button mat-button style="color: #4cae4f" routerLink="/ruta-cercana">
+    <mat-icon>near_me</mat-icon>
+    Ruta más cercana
+  </button>
+
+  <button mat-button style="color: #4cae4f" [matMenuTriggerFor]="menuReportes">
+    <mat-icon>bar_chart</mat-icon>
+    Reportes
+  </button>
+  }
+
+  @if (isRecolector() && !isAdmin()) {
+  <button mat-button style="color: #4cae4f" [matMenuTriggerFor]="menuUbicaciones">
+    <mat-icon>location_on</mat-icon>
+    Ubicaciones
+  </button>
+  }
+
+  @if (isTruequero() && !isAdmin()) {
+  <button mat-button style="color: #4cae4f" [matMenuTriggerFor]="menuTrueques">
+    <mat-icon>swap_horiz</mat-icon>
+    Trueques
+  </button>
+  }
+
+  @if (estaLogueado()) {
+  <button mat-button style="color: #4cae4f" (click)="togglePerfil()">
+    <mat-icon>person</mat-icon>
+    {{ perfil?.userName || role }}
+  </button>
+  <button
+    mat-icon-button
+    style="color: #4cae4f; margin-left: 4px"
+    routerLink="/notificaciones"
+    [matBadge]="noLeidas > 0 ? noLeidas : null"
+    matBadgeColor="warn"
+    matBadgeSize="small"
+    aria-label="Notificaciones"
+  >
+    <mat-icon>notifications</mat-icon>
+  </button>
+  } @else {
+  <button mat-button style="color: #4cae4f" routerLink="/login">
+    <mat-icon>login</mat-icon>
+    Iniciar sesión
+  </button>
+  }
+</mat-toolbar>
+
+<!-- TABLAS -->
+<mat-menu #menuTablas="matMenu">
+  <button mat-menu-item [matMenuTriggerFor]="menuUbicaciones">
+    <mat-icon>location_on</mat-icon>
+    Ubicaciones
+  </button>
+
+  <button mat-menu-item [matMenuTriggerFor]="menuMaterial">
+    <mat-icon>casino</mat-icon>
+    Material
+  </button>
+
+  <button mat-menu-item [matMenuTriggerFor]="menuCategoria">
+    <mat-icon>category</mat-icon>
+    Categorías
+  </button>
+
+  <button mat-menu-item [matMenuTriggerFor]="menuPuntoAcopio">
+    <mat-icon>warehouse</mat-icon>
+    Puntos de Acopio
+  </button>
+
+  <button mat-menu-item [matMenuTriggerFor]="menuItem">
+    <mat-icon>inventory_2</mat-icon>
+    Artículos
+  </button>
+
+  <button mat-menu-item [matMenuTriggerFor]="menudonacion">
+    <mat-icon>loyalty</mat-icon>
+    Donaciones
+  </button>
+
+  <button mat-menu-item [matMenuTriggerFor]="menuUsuario">
+    <mat-icon>group</mat-icon>
+    Usuarios
+  </button>
+
+  <button mat-menu-item [matMenuTriggerFor]="menuDetalleReciclaje">
+    <mat-icon>fact_check</mat-icon>
+    Detalle Reciclaje
+  </button>
+
+  <button mat-menu-item [matMenuTriggerFor]="menuReciclajes">
+    <mat-icon>recycling</mat-icon>
+    Reciclajes
+  </button>
+
+  <button mat-menu-item [matMenuTriggerFor]="menuTrueques">
+    <mat-icon>swap_horiz</mat-icon>
+    Trueques
+  </button>
+
+  <button mat-menu-item [matMenuTriggerFor]="menuProductos">
+    <mat-icon>shopping_bag</mat-icon>
+    Productos
+  </button>
+</mat-menu>
+
+<!-- UBICACIONES -->
+<mat-menu #menuUbicaciones="matMenu">
+  <button mat-menu-item routerLink="/ubicaciones/insertar">
+    <mat-icon>add</mat-icon>
+    Registrar
+  </button>
+  <button mat-menu-item routerLink="/ubicaciones/listar">
+    <mat-icon>list</mat-icon>
+    Lista
+  </button>
+  <button mat-menu-item routerLink="/ubicaciones/buscar-id">
+    <mat-icon>search</mat-icon>
+    Buscar por ID
+  </button>
+</mat-menu>
+
+<!-- MATERIAL -->
+<mat-menu #menuMaterial="matMenu">
+  <button mat-menu-item routerLink="/materiales/insertar">
+    <mat-icon>add</mat-icon>
+    Registrar
+  </button>
+  <button mat-menu-item routerLink="/materiales/listar">
+    <mat-icon>list</mat-icon>
+    Lista
+  </button>
+  <button mat-menu-item routerLink="/materiales/buscar-tipo">
+    <mat-icon>search</mat-icon>
+    Buscar por Tipo
+  </button>
+</mat-menu>
+
+<!-- CATEGORÍAS -->
+<mat-menu #menuCategoria="matMenu">
+  <button mat-menu-item routerLink="/categorias/insertar">
+    <mat-icon>add</mat-icon>
+    Registrar
+  </button>
+  <button mat-menu-item routerLink="/categorias/listar">
+    <mat-icon>list</mat-icon>
+    Lista
+  </button>
+  <button mat-menu-item routerLink="/categorias/buscar-id">
+    <mat-icon>search</mat-icon>
+    Buscar por ID
+  </button>
+</mat-menu>
+
+<!-- PUNTOS DE ACOPIO -->
+<mat-menu #menuPuntoAcopio="matMenu">
+  <button mat-menu-item routerLink="/puntos-acopio/insertar">
+    <mat-icon>add</mat-icon>
+    Registrar
+  </button>
+  <button mat-menu-item routerLink="/puntos-acopio/listar">
+    <mat-icon>list</mat-icon>
+    Lista
+  </button>
+  <button mat-menu-item routerLink="/puntos-acopio/buscar-id">
+    <mat-icon>search</mat-icon>
+    Buscar por ID
+  </button>
+</mat-menu>
+
+<!-- ARTÍCULOS -->
+<mat-menu #menuItem="matMenu">
+  <button mat-menu-item routerLink="/items/insertar">
+    <mat-icon>add</mat-icon>
+    Registrar
+  </button>
+  <button mat-menu-item routerLink="/items/listar">
+    <mat-icon>list</mat-icon>
+    Lista
+  </button>
+  <button mat-menu-item routerLink="/items/buscar-id">
+    <mat-icon>search</mat-icon>
+    Buscar por ID
+  </button>
+</mat-menu>
+
+<!-- DONACIONES -->
+<mat-menu #menudonacion="matMenu">
+  <button mat-menu-item routerLink="/donaciones/insertar">
+    <mat-icon>add</mat-icon>
+    Registrar
+  </button>
+
+  <button mat-menu-item routerLink="/donaciones/listar">
+    <mat-icon>list</mat-icon>
+    Lista
+  </button>
+
+  <button mat-menu-item routerLink="/donaciones/buscar">
+    <mat-icon>search</mat-icon>
+    Buscar por ID
+  </button>
+</mat-menu>
+
+<!-- USUARIOS -->
+<mat-menu #menuUsuario="matMenu">
+  <button mat-menu-item routerLink="/usuarios/listar">
+    <mat-icon>list</mat-icon>
+    Lista
+  </button>
+  <button mat-menu-item routerLink="/usuarios/buscar-id">
+    <mat-icon>search</mat-icon>
+    Buscar por ID
+  </button>
+</mat-menu>
+
+<!-- DETALLE RECICLAJE -->
+<mat-menu #menuDetalleReciclaje="matMenu">
+  <button mat-menu-item routerLink="/detalles-reciclaje/insertar">
+    <mat-icon>add</mat-icon>
+    Registrar
+  </button>
+  <button mat-menu-item routerLink="/detalles-reciclaje/listar">
+    <mat-icon>list</mat-icon>
+    Lista
+  </button>
+  <button mat-menu-item routerLink="/detalles-reciclaje/buscar-id">
+    <mat-icon>search</mat-icon>
+    Buscar por ID
+  </button>
+</mat-menu>
+
+<!-- RECICLAJES -->
+<mat-menu #menuReciclajes="matMenu">
+  <button mat-menu-item routerLink="/reciclajes/insertar">
+    <mat-icon>add</mat-icon>
+    Registrar
+  </button>
+  <button mat-menu-item routerLink="/reciclajes/listar">
+    <mat-icon>list</mat-icon>
+    Lista
+  </button>
+  <button mat-menu-item routerLink="/reciclajes/buscar-id">
+    <mat-icon>search</mat-icon>
+    Buscar por ID
+  </button>
+</mat-menu>
+
+<!-- TRUEQUES -->
+<mat-menu #menuTrueques="matMenu">
+  <button mat-menu-item routerLink="/trueques/catalogo">
+    <mat-icon>storefront</mat-icon>
+    Explorar catálogo
+  </button>
+  <button mat-menu-item routerLink="/trueques/productos">
+    <mat-icon>inventory</mat-icon>
+    Productos
+  </button>
+  <button mat-menu-item routerLink="/trueques/solicitudes">
+    <mat-icon>swap_horiz</mat-icon>
+    Solicitudes
+  </button>
+</mat-menu>
+
+<!-- PRODUCTOS -->
+<mat-menu #menuProductos="matMenu">
+  <button mat-menu-item routerLink="/productos/insertar">
+    <mat-icon>add</mat-icon>
+    Registrar
+  </button>
+  <button mat-menu-item routerLink="/productos/listar">
+    <mat-icon>list</mat-icon>
+    Lista
+  </button>
+  <button mat-menu-item routerLink="/productos/buscar-id">
+    <mat-icon>search</mat-icon>
+    Buscar por ID
+  </button>
+</mat-menu>
+
+<!-- REPORTES -->
+<mat-menu #menuReportes="matMenu">
+  <button mat-menu-item routerLink="/reports/report1">
+    <mat-icon>group_off</mat-icon>
+    Usuarios sin trueque
+  </button>
+  <button mat-menu-item routerLink="/reports/report2">
+    <mat-icon>bar_chart</mat-icon>
+    Trueques por usuario y mes
+  </button>
+  <button mat-menu-item routerLink="/reports/report3">
+    <mat-icon>shopping_bag</mat-icon>
+    Productos por categoría
+  </button>
+  <button mat-menu-item routerLink="/reportes/articulos-categoria">
+    <mat-icon>category</mat-icon>
+    Artículos por categoría
+  </button>
+  <button mat-menu-item routerLink="/reportes/reciclajes-usuario">
+    <mat-icon>recycling</mat-icon>
+    Reciclajes por usuario
+  </button>
+</mat-menu>
+
+<!-- BACKDROP para cerrar al hacer click fuera -->
+@if (mostrarPerfil) {
+<div class="perfil-backdrop" (click)="cerrarDropdown()"></div>
+<div class="perfil-dropdown">
+  <div class="perfil-cover">
+    <div class="perfil-avatar-circle">
+      <mat-icon class="perfil-avatar-icon">person</mat-icon>
+    </div>
+  </div>
+  <div class="perfil-nombre">{{ perfil?.userName }} {{ perfil?.userLastName }}</div>
+  <div class="perfil-info-list">
+    <div class="perfil-info-row">
+      <span class="perfil-label">Correo:</span>
+      <span class="perfil-valor">{{ perfil?.userEmail }}</span>
+    </div>
+    <div class="perfil-info-row">
+      <span class="perfil-label">DNI:</span>
+      <span class="perfil-valor">{{ perfil?.userIdentityDocument }}</span>
+    </div>
+    @if (perfil?.userPhone) {
+    <div class="perfil-info-row">
+      <span class="perfil-label">Teléfono:</span>
+      <span class="perfil-valor">{{ perfil?.userPhone }}</span>
+    </div>
+    }
+    <div class="perfil-info-row">
+      <span class="perfil-label">ROL:</span>
+      <span class="perfil-valor">{{ role }}</span>
+    </div>
+  </div>
+  <mat-divider></mat-divider>
+  <button class="perfil-btn-cerrar" (click)="cerrarSesion()">
+    <mat-icon>logout</mat-icon>
+    Cerrar sesión
+  </button>
+</div>
+}

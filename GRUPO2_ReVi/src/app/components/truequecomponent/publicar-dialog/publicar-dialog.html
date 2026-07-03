@@ -1,0 +1,29 @@
+<h2 mat-dialog-title class="dialogo-titulo">
+  <mat-icon>campaign</mat-icon>
+  Publicar producto
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="dialogo-form">
+    <mat-form-field appearance="outline" class="campo">
+      <mat-label>Nombre de la publicación</mat-label>
+      <input matInput formControlName="namePublication" />
+      <mat-error *ngIf="form.get('namePublication')?.hasError('required')">Obligatorio.</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="campo">
+      <mat-label>Tipo</mat-label>
+      <mat-select formControlName="typePublication">
+        <mat-option *ngFor="let t of tipos" [value]="t">{{ t }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button class="btn-cancelar" (click)="cancelar()">Cancelar</button>
+  <button mat-raised-button class="btn-publicar" (click)="publicar()">
+    <mat-icon>campaign</mat-icon>
+    Publicar
+  </button>
+</mat-dialog-actions>

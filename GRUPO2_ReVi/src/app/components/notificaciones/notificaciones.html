@@ -1,0 +1,27 @@
+<div class="lista-container">
+  <h2 class="lista-titulo">
+    <mat-icon>notifications</mat-icon>
+    Notificaciones
+  </h2>
+
+  <div class="notificaciones-lista">
+    @for (n of notificaciones; track n.idNotification) {
+      <mat-card class="notificacion-card" [class.no-leida]="!n.read" (click)="marcarLeida(n)">
+        <span class="notificacion-icono-wrap">
+          <mat-icon class="notificacion-icono">{{ iconoPorTipo(n.type) }}</mat-icon>
+        </span>
+        <div class="notificacion-cuerpo">
+          <p class="notificacion-mensaje">{{ n.message }}</p>
+          <span class="notificacion-fecha">{{ n.notificationDate | date:'dd/MM/yyyy' }}</span>
+        </div>
+        @if (!n.read) {
+          <span class="punto-no-leida"></span>
+        }
+      </mat-card>
+    }
+  </div>
+
+  @if (notificaciones.length === 0) {
+    <p class="sin-datos">No tienes notificaciones.</p>
+  }
+</div>

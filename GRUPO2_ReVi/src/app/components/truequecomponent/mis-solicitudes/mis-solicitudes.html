@@ -1,0 +1,95 @@
+<div class="lista-container">
+  <p class="total-registros">Total: {{ solicitudes.length }}</p>
+
+  <div class="cards-grid">
+    @for (s of solicitudes; track s.idBarter) {
+      <mat-card class="rv-list-card">
+        <div class="rv-list-header">
+          <span class="rv-list-titulo">{{ s.namePublication }}</span>
+          <span class="rv-badge" [ngClass]="estadoClase(s.barterStatus)">{{ s.barterStatus }}</span>
+        </div>
+
+        <div class="rv-meta-row">
+          <span class="rv-meta-item">
+            <mat-icon>person</mat-icon>
+            {{ s.ownerName }}
+          </span>
+          <span class="rv-meta-item">
+            <mat-icon>inventory_2</mat-icon>
+            {{ s.publishedProduct.nameProduct }}
+          </span>
+          <span class="rv-meta-item">
+            <mat-icon>event</mat-icon>
+            {{ s.requestDate | date:'dd/MM/yyyy' }}
+          </span>
+        </div>
+
+        @if (s.message) {
+          <p class="rv-mensaje">"{{ s.message }}"</p>
+        }
+
+        <div class="rv-ofrecidos">
+          <span class="rv-ofrecidos-label">Ofreces</span>
+          <div class="rv-ofrecidos-imagenes">
+            @for (p of s.offeredProducts; track p.idProduct) {
+              <span class="ofrecido-item" [title]="p.nameProduct">
+                @if (p.images && p.images.length) {
+                  <img [src]="p.images[0]" alt="{{ p.nameProduct }}" />
+                } @else {
+                  <mat-icon>inventory</mat-icon>
+                }
+              </span>
+            }
+          </div>
+        </div>
+
+        @if (s.barterStatus === 'ACEPTADA' || s.barterStatus === 'COMPLETADA') {
+          <div class="contacto-box">
+            <span class="contacto-titulo">
+              <mat-icon>contact_phone</mat-icon>
+              Contacto de {{ s.ownerName }}
+            </span>
+            <div class="contacto-fila">
+              <mat-icon>mail</mat-icon>
+              {{ s.ownerContact?.userEmail }}
+            </div>
+            @if (s.ownerContact?.userPhone) {
+              <div class="contacto-fila">
+                <mat-icon>call</mat-icon>
+                {{ s.ownerContact?.userPhone }}
+              </div>
+            }
+            @if (s.ownerContact?.whatsappLink) {
+              <a class="btn-whatsapp" [href]="s.ownerContact?.whatsappLink" target="_blank">
+                <mat-icon>chat</mat-icon>
+                Contactar por WhatsApp
+              </a>
+            }
+          </div>
+        }
+
+        <div class="rv-list-footer">
+          @if (s.barterStatus === 'PENDIENTE') {
+            <button mat-button class="btn-cancelar" (click)="cancelar(s)">
+              <mat-icon>cancel</mat-icon>
+              Cancelar
+            </button>
+          }
+          @if (s.barterStatus === 'ACEPTADA' && !s.confirmedByRequester) {
+            <button mat-raised-button class="btn-confirmar" (click)="confirmar(s)">
+              <mat-icon>check_circle</mat-icon>
+              Confirmar intercambio
+            </button>
+          }
+          @if (s.barterStatus === 'ACEPTADA' && s.confirmedByRequester) {
+            <span class="esperando">Esperando confirmación de {{ s.ownerName }}</span>
+          }
+        </div>
+      </mat-card>
+    }
+  </div>
+
+  @if (solicitudes.length === 0) {
+    <p class="sin-datos">Todavía no has hecho ninguna solicitud de trueque.</p>
+  }
+</div>

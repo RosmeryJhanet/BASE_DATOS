@@ -1,0 +1,41 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.tabs-container {
+  padding: 24px 24px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.lista-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #2e5c2f;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.lista-titulo mat-icon {
+  color: #4cae4f;
+}
+
+.rv-tabs {
+  --mat-tab-header-label-text-weight: 600;
+}
+
+::ng-deep .rv-tabs .mat-mdc-tab-header {
+  border-bottom: 1px solid #eaf3e0;
+  margin-bottom: 8px;
+}
+
+::ng-deep .rv-tabs .mdc-tab__text-label {
+  color: #6a7a6b;
+}
+
+::ng-deep .rv-tabs .mdc-tab--active .mdc-tab__text-label {
+  color: #2e5c2f !important;
+}

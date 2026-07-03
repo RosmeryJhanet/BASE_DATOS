@@ -1,0 +1,90 @@
+<div class="container">
+  <div class="card">
+    <div class="card-header">
+      <mat-icon>shopping_bag</mat-icon>
+      <h2>Actualizar Producto</h2>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="form">
+        <mat-form-field appearance="outline" class="campo">
+          <mat-label>ID</mat-label>
+          <input matInput [value]="id" disabled />
+          <mat-icon matSuffix>tag</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="campo">
+          <mat-label>Nombre del Producto</mat-label>
+          <input matInput formControlName="name" placeholder="Ej: Laptop Lenovo" />
+          <mat-icon matSuffix>inventory</mat-icon>
+          <mat-error *ngIf="form.get('name')?.hasError('required')">El nombre es obligatorio.</mat-error>
+          <mat-error *ngIf="form.get('name')?.hasError('minlength')">El nombre debe tener al menos 3 caracteres.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="campo">
+          <mat-label>Descripción</mat-label>
+          <textarea matInput formControlName="description" placeholder="Ej: Laptop de 8GB RAM en buen estado" rows="3"></textarea>
+          <mat-icon matSuffix>description</mat-icon>
+          <mat-error *ngIf="form.get('description')?.hasError('required')">La descripción es obligatoria.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="campo">
+          <mat-label>Estado de Conservación</mat-label>
+          <mat-select formControlName="conservationStatus">
+            <mat-option *ngFor="let estado of estadosConservacion" [value]="estado">
+              {{ estado }}
+            </mat-option>
+          </mat-select>
+          <mat-icon matSuffix>healing</mat-icon>
+          <mat-error *ngIf="form.get('conservationStatus')?.hasError('required')">El estado de conservación es obligatorio.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="campo">
+          <mat-label>Categoría</mat-label>
+          <mat-select formControlName="category">
+            <mat-option *ngFor="let c of listaCategorias" [value]="c.idCategory">
+              {{ c.nameCategory }}
+            </mat-option>
+          </mat-select>
+          <mat-icon matSuffix>category</mat-icon>
+          <mat-error *ngIf="form.get('category')?.hasError('required')">La categoría es obligatoria.</mat-error>
+        </mat-form-field>
+
+        <div class="campo-imagenes">
+          <label class="imagenes-label">
+            <mat-icon>add_photo_alternate</mat-icon>
+            Imágenes del producto
+          </label>
+
+          <input #fileInput type="file" accept="image/*" multiple hidden (change)="onImagenesSeleccionadas($event)" />
+
+          <button type="button" mat-stroked-button class="btn-subir-imagen" (click)="fileInput.click()">
+            <mat-icon>upload</mat-icon>
+            Subir imágenes
+          </button>
+          <span class="imagenes-hint">JPG o PNG. Puedes elegir varias a la vez.</span>
+
+          @if (imagenes.length) {
+            <div class="imagenes-preview">
+              @for (img of imagenes; track $index) {
+                <div class="imagen-item">
+                  <img [src]="img" alt="Imagen del producto" />
+                  <button type="button" class="btn-quitar-imagen" (click)="quitarImagen($index)">
+                    <mat-icon>close</mat-icon>
+                  </button>
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="card-actions">
+          <button mat-button class="btn-cancelar" [routerLink]="listaUrl()">Cancelar</button>
+          <button mat-raised-button class="btn-guardar" (click)="actualizar()">
+            <mat-icon>save</mat-icon>
+            Actualizar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

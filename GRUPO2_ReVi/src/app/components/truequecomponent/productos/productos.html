@@ -1,0 +1,15 @@
+<div class="tabs-container">
+  <h2 class="lista-titulo">
+    <mat-icon>inventory</mat-icon>
+    Productos
+  </h2>
+
+  <mat-tab-group class="rv-tabs" animationDuration="200ms">
+    <mat-tab label="Mis Productos">
+      <app-product-list [soloPropios]="true" [mostrarTitulo]="false"></app-product-list>
+    </mat-tab>
+    <mat-tab label="Registrar Producto">
+      <app-product-insert [enTab]="true" (registrado)="onProductoRegistrado()"></app-product-insert>
+    </mat-tab>
+  </mat-tab-group>
+</div>
